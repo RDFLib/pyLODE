@@ -90,6 +90,12 @@ def test_sdo(fix_html):
     sdo_actual = re.findall(
         r"<script([^>]*)>([^<]*)<\/script>", de_space_html(fix_html)
     )[0][1]
+    sdo_actual = (
+        sdo_actual.replace("\r\n", "\n")
+        .replace("\r", "\n")
+        .replace(r"\r\n", r"\n")
+        .replace(r"\r", r"\n")
+    )
     g_actual = Graph().parse(data=sdo_actual, format="json-ld")
 
     assert g_actual.isomorphic(g_expected)
