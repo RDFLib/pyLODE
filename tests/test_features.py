@@ -7,6 +7,7 @@ def test_example_preformatting():
     input_rdf = Path(__file__).parent / "data" / "abisdm.ttl"
 
     html = OntPub(input_rdf).make_html()
+    html = html.replace("\r\n", "\n").replace("\r", "\n")
 
     assert (
         """<pre># Dataset with a embargo period
